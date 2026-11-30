@@ -1696,16 +1696,6 @@ class TikTokLiveIE(TikTokBaseIE):
                 self._get_universal_data(webpage, uploader),
                 ('webapp.user-detail', 'userInfo', 'user', 'roomId', {str}))
 
-        if not uploader or not room_id:
-            webpage = self._download_webpage(url, uploader or room_id, fatal=not room_id)
-            data = self._get_sigi_state(webpage, uploader or room_id)
-            room_id = room_id or traverse_obj(data, ((
-                ('LiveRoom', 'liveRoomUserInfo', 'user'),
-                ('UserModule', 'users', ...)), 'roomId', {str}, any))
-            uploader = uploader or traverse_obj(data, ((
-                ('LiveRoom', 'liveRoomUserInfo', 'user'),
-                ('UserModule', 'users', ...)), 'uniqueId', {str}, any))
-
         if not room_id:
             raise UserNotLive(video_id=uploader)
 
